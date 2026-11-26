@@ -1,0 +1,8 @@
+WALLIES BURGERS - REAL PHOTO SOURCES
+
+All sample product pictures are genuine photographs from Unsplash and are served
+from the Unsplash image CDN. See README.txt for their photographer pages and
+license information. The links are stored in database/wallies_shop.sql and can
+be applied to an already-installed database with database/add_real_photos.sql.
+
+The image folder remains available for pictures uploaded by the administrator.
