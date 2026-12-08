@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$cartProducts = getCartProducts($shopConnection);
+$cartProducts = getCartProducts($connection);
 $subtotal = calculateSubtotal($cartProducts);
 $deliveryCost = 2.00;
 $total = $subtotal + $deliveryCost;

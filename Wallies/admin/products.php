@@ -4,7 +4,7 @@ require_once '../includes/functions.php';
 
 requireAdmin();
 
-$productStatement = $shopConnection->prepare("SELECT * FROM products ORDER BY created_at DESC");
+$productStatement = $connection->prepare("SELECT * FROM products ORDER BY created_at DESC");
 $productStatement->execute();
 $products = $productStatement->fetchAll();
 
@@ -66,7 +66,7 @@ include '../includes/header.php';
                             <td>
                                 <div class="admin-table-actions">
                                     <a href="product_form.php?id=<?php echo (int)$product['id']; ?>">Edit</a>
-                                    <form method="post" action="delete_product.php" onsubmit="return confirm('Are you sure you want to delete this product?');">
+                                    <form method="post" action="delete_product.php" data-confirm="Are you sure you want to delete this product?">
                                         <input type="hidden" name="csrf_token" value="<?php echo escape(createToken()); ?>">
                                         <input type="hidden" name="product_id" value="<?php echo (int)$product['id']; ?>">
                                         <button type="submit" class="btn btn-link text-danger p-0">Delete</button>

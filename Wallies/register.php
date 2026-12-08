@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'The passwords do not match.';
     }
 
-    $checkUser = $accountsConnection->prepare("SELECT id FROM users WHERE username = :username OR email = :email");
+    $checkUser = $connection->prepare("SELECT id FROM users WHERE username = :username OR email = :email");
     $checkUser->execute([
         ':username' => $username,
         ':email' => $email
@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (count($errors) === 0) {
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-        $insertUser = $accountsConnection->prepare(
+        $insertUser = $connection->prepare(
             "INSERT INTO users (name, surname, username, email, password, role) VALUES (:name, :surname, :username, :email, :password, 'customer')"
         );
 
@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         session_regenerate_id(true);
 
-        $_SESSION['user_id'] = (int)$accountsConnection->lastInsertId();
+        $_SESSION['user_id'] = (int)$connection->lastInsertId();
         $_SESSION['user_name'] = $name . ' ' . $surname;
         $_SESSION['user_email'] = $email;
         $_SESSION['username'] = $username;

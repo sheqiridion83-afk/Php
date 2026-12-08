@@ -5,11 +5,11 @@ require_once 'includes/functions.php';
 $pageTitle = 'Home';
 
 $sql = "SELECT * FROM products WHERE is_available = 1 AND is_featured = 1 ORDER BY id DESC LIMIT 3";
-$statement = $shopConnection->prepare($sql);
+$statement = $connection->prepare($sql);
 $statement->execute();
 $featuredProducts = $statement->fetchAll();
 
-$slideProducts = $shopConnection->query("SELECT * FROM products WHERE is_available = 1 ORDER BY is_featured DESC, id ASC LIMIT 3")->fetchAll();
+$slideProducts = $connection->query("SELECT * FROM products WHERE is_available = 1 ORDER BY is_featured DESC, id ASC LIMIT 3")->fetchAll();
 
 include 'includes/header.php';
 ?>

@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = strtolower(trim($_POST['email'] ?? ''));
     $password = $_POST['password'] ?? '';
 
-    $loginStatement = $accountsConnection->prepare("SELECT * FROM users WHERE email = :email AND is_active = 1");
+    $loginStatement = $connection->prepare("SELECT * FROM users WHERE email = :email AND is_active = 1");
     $loginStatement->execute([':email' => $email]);
     $user = $loginStatement->fetch();
 

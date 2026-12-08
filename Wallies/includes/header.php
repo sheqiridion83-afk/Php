@@ -29,6 +29,7 @@ $pageTitle = $pageTitle ?? 'Fresh burgers, good mood';
             <a href="<?php echo escape($basePath); ?>menu.php">Our menu</a>
             <a href="<?php echo escape($basePath); ?>about.php">Our story</a>
             <a href="<?php echo escape($basePath); ?>contact.php">Contact</a>
+            <a href="<?php echo escape($basePath); ?>admin/dashboard.php">Admin</a>
         </nav>
 
         <div class="nav-actions">

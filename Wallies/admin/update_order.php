@@ -15,7 +15,7 @@ $status = $_POST['status'] ?? '';
 $allowedStatuses = ['pending', 'preparing', 'ready', 'delivered', 'cancelled'];
 
 if ($orderId > 0 && in_array($status, $allowedStatuses, true)) {
-    $updateOrder = $shopConnection->prepare("UPDATE orders SET status = :status WHERE id = :id");
+    $updateOrder = $connection->prepare("UPDATE orders SET status = :status WHERE id = :id");
     $updateOrder->execute([
         ':status' => $status,
         ':id' => $orderId

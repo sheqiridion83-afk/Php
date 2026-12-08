@@ -7,14 +7,14 @@ $adminUsername = 'walliesadmin';
 $adminEmail = 'admin@walliesburgers.local';
 $adminPassword = 'WalliesAdmin2026!';
 
-$checkAdmin = $accountsConnection->prepare("SELECT id FROM users WHERE email = :email");
+$checkAdmin = $connection->prepare("SELECT id FROM users WHERE email = :email");
 $checkAdmin->execute([':email' => $adminEmail]);
 $existingAdmin = $checkAdmin->fetch();
 
 if (!$existingAdmin) {
     $hashedPassword = password_hash($adminPassword, PASSWORD_DEFAULT);
 
-    $insertAdmin = $accountsConnection->prepare(
+    $insertAdmin = $connection->prepare(
         "INSERT INTO users (name, surname, username, email, password, role) VALUES (:name, :surname, :username, :email, :password, 'admin')"
     );
 

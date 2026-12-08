@@ -4,14 +4,14 @@ require_once '../includes/functions.php';
 
 requireAdmin();
 
-$totalOrders = (int)$shopConnection->query("SELECT COUNT(*) FROM orders")->fetchColumn();
-$totalProducts = (int)$shopConnection->query("SELECT COUNT(*) FROM products")->fetchColumn();
-$totalCustomers = (int)$accountsConnection->query("SELECT COUNT(*) FROM users WHERE role = 'customer'")->fetchColumn();
-$totalMessages = (int)$shopConnection->query("SELECT COUNT(*) FROM contact_messages")->fetchColumn();
-$totalRevenue = (float)$shopConnection->query("SELECT COALESCE(SUM(total), 0) FROM orders WHERE status != 'cancelled'")->fetchColumn();
-$pendingOrders = (int)$shopConnection->query("SELECT COUNT(*) FROM orders WHERE status = 'pending'")->fetchColumn();
+$totalOrders = (int)$connection->query("SELECT COUNT(*) FROM orders")->fetchColumn();
+$totalProducts = (int)$connection->query("SELECT COUNT(*) FROM products")->fetchColumn();
+$totalCustomers = (int)$connection->query("SELECT COUNT(*) FROM users WHERE role = 'customer'")->fetchColumn();
+$totalMessages = (int)$connection->query("SELECT COUNT(*) FROM contact_messages")->fetchColumn();
+$totalRevenue = (float)$connection->query("SELECT COALESCE(SUM(total), 0) FROM orders WHERE status != 'cancelled'")->fetchColumn();
+$pendingOrders = (int)$connection->query("SELECT COUNT(*) FROM orders WHERE status = 'pending'")->fetchColumn();
 
-$latestOrdersStatement = $shopConnection->prepare("SELECT id, customer_name, total, status, created_at FROM orders ORDER BY created_at DESC LIMIT 8");
+$latestOrdersStatement = $connection->prepare("SELECT id, customer_name, total, status, created_at FROM orders ORDER BY created_at DESC LIMIT 8");
 $latestOrdersStatement->execute();
 $latestOrders = $latestOrdersStatement->fetchAll();
 
@@ -24,7 +24,7 @@ include '../includes/header.php';
     <div class="container">
         <p class="eyebrow">WALLIES CONTROL ROOM</p>
         <h1>Admin <em>dashboard.</em></h1>
-        <p>Welcome back, <?php echo escape($_SESSION['user_name']); ?>.</p>
+        <p>Welcome back, <?php echo escape($_SESSION['user_name'] ?? 'Demo Admin'); ?>.</p>
     </div>
 </section>
 

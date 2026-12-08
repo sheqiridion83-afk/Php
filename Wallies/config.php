@@ -1,4 +1,3 @@
-
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -11,7 +10,6 @@ $password = '';
 $database = 'wallies_burgers';
 
 try {
-
     $connection = new PDO(
         "mysql:host=$host;dbname=$database;charset=utf8mb4",
         $username,
@@ -19,21 +17,12 @@ try {
     );
 
     $connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
     $connection->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-
     $connection->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
 
-    $accountsConnection = $connection;
-
-    $shopConnection = $connection;
-
 } catch (PDOException $error) {
-
     error_log($error->getMessage());
-
-    die('Database connection failed. Check XAMPP and make sure wallies_burgers exists in phpMyAdmin.');
-
+    die('Database connection failed. Make sure MySQL is running and import wallies_burgers.sql in phpMyAdmin.');
 }
 
 ?>

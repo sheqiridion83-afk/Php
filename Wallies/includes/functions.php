@@ -21,6 +21,16 @@ function isLoggedIn()
 
 function isAdmin()
 {
+    // Local demo access: allow the admin dashboard only from this computer.
+    // This makes the school project easy to demonstrate without an admin login.
+    $remoteAddress = $_SERVER['REMOTE_ADDR'] ?? '';
+    $hostName = strtolower($_SERVER['HTTP_HOST'] ?? '');
+
+    if (in_array($remoteAddress, ['127.0.0.1', '::1'], true)
+        && in_array($hostName, ['localhost', 'localhost:80', 'localhost:8080'], true)) {
+        return true;
+    }
+
     if (isLoggedIn() && isset($_SESSION['role']) && $_SESSION['role'] === 'admin') {
         return true;
     }

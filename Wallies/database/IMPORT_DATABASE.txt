@@ -1,0 +1,11 @@
+WALLIES BURGERS DATABASE IMPORT
+
+1. Start Apache and MySQL in XAMPP.
+2. Open http://localhost/phpmyadmin
+3. Click Import.
+4. Choose wallies_burgers.sql from this folder.
+5. Click Go.
+6. The SQL file creates the wallies_burgers database and its five tables.
+
+Import only wallies_burgers.sql. This project now uses one PDO connection and
+one database for user accounts, products, orders, order items and messages.

@@ -4,7 +4,7 @@ require_once 'includes/functions.php';
 
 requireLogin();
 
-$cartProducts = getCartProducts($shopConnection);
+$cartProducts = getCartProducts($connection);
 
 if (count($cartProducts) === 0) {
     setMessage('Your cart is empty. Add something from the menu first.', 'warning');
@@ -29,14 +29,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errorMessage = 'Please enter your complete delivery address.';
     } else {
         try {
-            $shopConnection->beginTransaction();
+            $connection->beginTransaction();
 
             $orderSql = "INSERT INTO orders
                 (user_id, customer_name, customer_email, phone, delivery_address, notes, subtotal, delivery_fee, total, status)
                 VALUES
                 (:user_id, :customer_name, :customer_email, :phone, :delivery_address, :notes, :subtotal, :delivery_fee, :total, 'pending')";
 
-            $orderStatement = $shopConnection->prepare($orderSql);
+            $orderStatement = $connection->prepare($orderSql);
             $orderStatement->execute([
                 ':user_id' => $_SESSION['user_id'],
                 ':customer_name' => $_SESSION['user_name'],
@@ -49,14 +49,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':total' => $total
             ]);
 
-            $orderId = $shopConnection->lastInsertId();
+            $orderId = $connection->lastInsertId();
 
             $itemSql = "INSERT INTO order_items
                 (order_id, product_id, product_name, unit_price, quantity, line_total)
                 VALUES
                 (:order_id, :product_id, :product_name, :unit_price, :quantity, :line_total)";
 
-            $itemStatement = $shopConnection->prepare($itemSql);
+            $itemStatement = $connection->prepare($itemSql);
 
             foreach ($cartProducts as $cartProduct) {
                 $itemStatement->execute([
@@ -69,14 +69,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]);
             }
 
-            $shopConnection->commit();
+            $connection->commit();
             unset($_SESSION['cart']);
 
             redirectTo('order_success.php?id=' . $orderId);
 
         } catch (PDOException $error) {
-            if ($shopConnection->inTransaction()) {
-                $shopConnection->rollBack();
+            if ($connection->inTransaction()) {
+                $connection->rollBack();
             }
 
             $errorMessage = 'Your order could not be saved. Please try again.';

@@ -35,11 +35,11 @@ if ($category !== '') {
 }
 
 $sql .= " ORDER BY category ASC, name ASC";
-$statement = $shopConnection->prepare($sql);
+$statement = $connection->prepare($sql);
 $statement->execute($parameters);
 $products = $statement->fetchAll();
 
-$categoryStatement = $shopConnection->prepare("SELECT DISTINCT category FROM products WHERE is_available = 1 ORDER BY category ASC");
+$categoryStatement = $connection->prepare("SELECT DISTINCT category FROM products WHERE is_available = 1 ORDER BY category ASC");
 $categoryStatement->execute();
 $categories = $categoryStatement->fetchAll(PDO::FETCH_COLUMN);
 

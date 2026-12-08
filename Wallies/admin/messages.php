@@ -4,7 +4,7 @@ require_once '../includes/functions.php';
 
 requireAdmin();
 
-$messageStatement = $shopConnection->prepare("SELECT * FROM contact_messages ORDER BY created_at DESC");
+$messageStatement = $connection->prepare("SELECT * FROM contact_messages ORDER BY created_at DESC");
 $messageStatement->execute();
 $messages = $messageStatement->fetchAll();
 

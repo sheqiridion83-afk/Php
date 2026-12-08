@@ -19,7 +19,7 @@ if ($quantity > 20) {
     $quantity = 20;
 }
 
-$statement = $shopConnection->prepare("SELECT id FROM products WHERE id = :id AND is_available = 1");
+$statement = $connection->prepare("SELECT id FROM products WHERE id = :id AND is_available = 1");
 $statement->bindParam(':id', $productId, PDO::PARAM_INT);
 $statement->execute();
 $product = $statement->fetch();

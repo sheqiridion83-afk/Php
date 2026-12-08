@@ -14,7 +14,7 @@ if ($statusFilter !== '') {
 }
 
 $sql .= " ORDER BY created_at DESC";
-$orderStatement = $shopConnection->prepare($sql);
+$orderStatement = $connection->prepare($sql);
 $orderStatement->execute($parameters);
 $orders = $orderStatement->fetchAll();
 

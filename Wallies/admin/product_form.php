@@ -13,9 +13,10 @@ $category = 'Burgers';
 $price = '';
 $imagePath = '';
 $isFeatured = 0;
+$isAvailable = 1;
 
 if ($productId > 0) {
-    $findProduct = $shopConnection->prepare("SELECT * FROM products WHERE id = :id");
+    $findProduct = $connection->prepare("SELECT * FROM products WHERE id = :id");
     $findProduct->execute([':id' => $productId]);
     $product = $findProduct->fetch();
 
@@ -30,6 +31,7 @@ if ($productId > 0) {
     $price = $product['price'];
     $imagePath = $product['image_path'];
     $isFeatured = (int)$product['is_featured'];
+    $isAvailable = (int)$product['is_available'];
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -40,6 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $category = trim($_POST['category'] ?? '');
     $price = trim($_POST['price'] ?? '');
     $isFeatured = isset($_POST['is_featured']) ? 1 : 0;
+    $isAvailable = isset($_POST['is_available']) ? 1 : 0;
 
     if (strlen($name) < 2) {
         $errors[] = 'Product name must contain at least 2 characters.';
@@ -65,8 +68,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (count($errors) === 0) {
         if ($productId > 0) {
-            $updateProduct = $shopConnection->prepare(
-                "UPDATE products SET name = :name, description = :description, category = :category, price = :price, image_path = :image_path, is_featured = :is_featured WHERE id = :id"
+            $updateProduct = $connection->prepare(
+                "UPDATE products SET name = :name, description = :description, category = :category, price = :price, image_path = :image_path, is_featured = :is_featured, is_available = :is_available WHERE id = :id"
             );
 
             $updateProduct->execute([
@@ -76,13 +79,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':price' => $price,
                 ':image_path' => $imagePath,
                 ':is_featured' => $isFeatured,
+                ':is_available' => $isAvailable,
                 ':id' => $productId
             ]);
 
             setMessage('The product has been updated.');
         } else {
-            $insertProduct = $shopConnection->prepare(
-                "INSERT INTO products (name, description, category, price, image_path, is_featured) VALUES (:name, :description, :category, :price, :image_path, :is_featured)"
+            $insertProduct = $connection->prepare(
+                "INSERT INTO products (name, description, category, price, image_path, is_featured, is_available) VALUES (:name, :description, :category, :price, :image_path, :is_featured, :is_available)"
             );
 
             $insertProduct->execute([
@@ -91,7 +95,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':category' => $category,
                 ':price' => $price,
                 ':image_path' => $imagePath,
-                ':is_featured' => $isFeatured
+                ':is_featured' => $isFeatured,
+                ':is_available' => $isAvailable
             ]);
 
             setMessage('A new product has been added.');
@@ -166,6 +171,11 @@ include '../includes/header.php';
             <div class="form-check mb-3">
                 <input type="checkbox" id="isFeatured" name="is_featured" class="form-check-input" value="1" <?php echo $isFeatured === 1 ? 'checked' : ''; ?>>
                 <label for="isFeatured" class="form-check-label">Show this product on the homepage</label>
+            </div>
+
+            <div class="form-check mb-3">
+                <input type="checkbox" id="isAvailable" name="is_available" class="form-check-input" value="1" <?php echo $isAvailable === 1 ? 'checked' : ''; ?>>
+                <label for="isAvailable" class="form-check-label">Product is available in the menu</label>
             </div>
 
             <button type="submit" name="save_product" class="btn btn-orange w-100">Save product</button>

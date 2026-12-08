@@ -6,7 +6,7 @@ requireLogin();
 
 $orderId = (int)($_GET['id'] ?? 0);
 
-$statement = $shopConnection->prepare("SELECT * FROM orders WHERE id = :id AND user_id = :user_id");
+$statement = $connection->prepare("SELECT * FROM orders WHERE id = :id AND user_id = :user_id");
 $statement->execute([
     ':id' => $orderId,
     ':user_id' => $_SESSION['user_id']

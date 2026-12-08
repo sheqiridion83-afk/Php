@@ -5,7 +5,7 @@ require_once '../includes/functions.php';
 requireAdmin();
 
 $orderId = (int)($_GET['id'] ?? 0);
-$orderStatement = $shopConnection->prepare("SELECT * FROM orders WHERE id = :id");
+$orderStatement = $connection->prepare("SELECT * FROM orders WHERE id = :id");
 $orderStatement->execute([':id' => $orderId]);
 $order = $orderStatement->fetch();
 
@@ -14,7 +14,7 @@ if (!$order) {
     redirectTo('orders.php');
 }
 
-$itemStatement = $shopConnection->prepare("SELECT * FROM order_items WHERE order_id = :order_id");
+$itemStatement = $connection->prepare("SELECT * FROM order_items WHERE order_id = :order_id");
 $itemStatement->execute([':order_id' => $orderId]);
 $orderItems = $itemStatement->fetchAll();
 

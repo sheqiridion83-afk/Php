@@ -13,11 +13,11 @@ checkToken();
 $productId = (int)($_POST['product_id'] ?? 0);
 
 if ($productId > 0) {
-    $findPhoto = $shopConnection->prepare("SELECT image_path FROM products WHERE id = :id");
+    $findPhoto = $connection->prepare("SELECT image_path FROM products WHERE id = :id");
     $findPhoto->execute([':id' => $productId]);
     $product = $findPhoto->fetch();
 
-    $deleteProduct = $shopConnection->prepare("DELETE FROM products WHERE id = :id");
+    $deleteProduct = $connection->prepare("DELETE FROM products WHERE id = :id");
     $deleteProduct->execute([':id' => $productId]);
 
     if ($product && !empty($product['image_path'])) {

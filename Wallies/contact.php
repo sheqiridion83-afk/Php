@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (count($errors) === 0) {
-        $insertMessage = $shopConnection->prepare(
+        $insertMessage = $connection->prepare(
             "INSERT INTO contact_messages (name, email, message) VALUES (:name, :email, :message)"
         );
 

@@ -4,7 +4,7 @@ require_once '../includes/functions.php';
 
 requireAdmin();
 
-$userStatement = $accountsConnection->prepare("SELECT id, name, surname, username, email, role, is_active, created_at FROM users ORDER BY created_at DESC");
+$userStatement = $connection->prepare("SELECT id, name, surname, username, email, role, is_active, created_at FROM users ORDER BY created_at DESC");
 $userStatement->execute();
 $users = $userStatement->fetchAll();
 

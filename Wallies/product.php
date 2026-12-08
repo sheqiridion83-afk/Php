@@ -8,7 +8,7 @@ if (isset($_GET['id'])) {
     $productId = (int)$_GET['id'];
 }
 
-$statement = $shopConnection->prepare("SELECT * FROM products WHERE id = :id AND is_available = 1");
+$statement = $connection->prepare("SELECT * FROM products WHERE id = :id AND is_available = 1");
 $statement->bindParam(':id', $productId, PDO::PARAM_INT);
 $statement->execute();
 $product = $statement->fetch();

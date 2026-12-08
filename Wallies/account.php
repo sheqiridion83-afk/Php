@@ -4,7 +4,7 @@ require_once 'includes/functions.php';
 
 requireLogin();
 
-$orderStatement = $shopConnection->prepare("SELECT * FROM orders WHERE user_id = :user_id ORDER BY created_at DESC");
+$orderStatement = $connection->prepare("SELECT * FROM orders WHERE user_id = :user_id ORDER BY created_at DESC");
 $orderStatement->execute([':user_id' => $_SESSION['user_id']]);
 $orders = $orderStatement->fetchAll();
 
